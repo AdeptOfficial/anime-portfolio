@@ -4,13 +4,14 @@ use thiserror::Error;
 
 #[derive(Error, Debug)]
 pub enum AppError {
-    // TODO: Add error variants:
-    //   - AniListError(String) for API errors
-    //   - UserNotFound(String) for missing users
-    //   - NetworkError for reqwest errors
-
-    #[error("Not implemented")]
-    NotImplemented,
+    #[error("AniList API error: {0}")]
+    AniListError(String),
+    #[error("User not found: {0}")]
+    UserNotFound(String),
+    #[error("Network error: {0}")]
+    NetworkError(String),
+    #[error("Parse error: {0}")]
+    ParseError(String),
 }
 
 impl IntoResponse for AppError {

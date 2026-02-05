@@ -3,8 +3,7 @@ use super::Anime;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UserProfile {
-    // TODO: Add fields:
-    //   - username: String
-    //   - avatar: Option<String>
-    //   - anime_list: Vec<Anime>
+    pub username: String,
+    pub avatar: Option<String>,
+    pub anime_list: Vec<Anime>,
 }

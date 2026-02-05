@@ -1,5 +1,4 @@
 /target
-Cargo.lock        # Optional - some prefer to commit this for binaries
 .env              # If you store API keys
 *.log
 .DS_Store         # macOS

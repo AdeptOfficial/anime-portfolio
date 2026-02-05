@@ -5,15 +5,14 @@ use crate::error::AppError;
 const ANILIST_URL: &str = "https://graphql.anilist.co";
 
 pub struct AniListClient {
-    // TODO: Add field:
-    //   - client: Client (reqwest)
+    client: Client,
 }
 
 impl AniListClient {
     pub fn new() -> Self {
-        // TODO: Create a new reqwest Client
-
-        todo!("Implement new()")
+        Self {
+            client: Client::new(),
+        }
     }
 
     pub async fn fetch_user_anime_list(&self, username: &str) -> Result<AniListResponse, AppError> {
@@ -22,7 +21,28 @@ impl AniListClient {
         // TODO: Parse response as AniListResponse
         // TODO: Handle errors appropriately
 
-        todo!("Implement fetch_user_anime_list")
+        // Create the request body
+        let body = serde_json::json!({
+            "query": GRAPHQL_QUERY,
+            "variables": {
+                "username": username,
+            }
+        });
+
+        // Send the POST request
+        let resp = self.client.post(ANILIST_URL)
+            .json(&body)
+            .send()
+            .await
+            .map_err(|e| AppError::NetworkError(e.to_string()))?;
+
+        // parse the response
+        let ani_list_response: AniListResponse = resp.json()
+            .await
+            .map_err(|e| AppError::ParseError(e.to_string()))?;
+
+        Ok(ani_list_response)
+
     }
 }
 

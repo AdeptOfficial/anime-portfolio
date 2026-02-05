@@ -4,11 +4,10 @@ use super::WatchStatus;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AnimeStats {
-    // TODO: Add fields:
-    //   - total_anime: u32
-    //   - total_episodes: u32
-    //   - mean_score: f32
-    //   - count_by_status: HashMap<WatchStatus, u32>
+    pub total_anime: u32,
+    pub total_episodes: u32,
+    pub mean_score: f32,
+    pub count_by_status: HashMap<WatchStatus, u32>,
 }
 
 impl AnimeStats {
